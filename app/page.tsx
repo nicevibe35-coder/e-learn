@@ -1,69 +1,227 @@
-import Image from "next/image";
+import { recentSessions } from "@/constants";
+import { getSubjectColor } from "@/lib/utils";
 
-export default function Home() {
+const Page = () => {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
+    <div className="min-h-screen w-full">
+      {/* Top Navbar */}
+      <header className="navbar animate-in fade-in slide-in-from-top-2 duration-500">
+        <a href="#top" className="flex items-center gap-2.5">
+          <img
+            src="/images/logo.svg"
+            alt="Converso logo"
+            className="size-9 rounded-xl object-contain"
+          />
+          <span className="text-lg font-bold tracking-tight text-foreground">
+            Converso
+          </span>
+        </a>
+
+        <nav className="nav-pill hidden sm:flex">
           <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#top"
+            className="rounded-full bg-primary px-4 py-1.5 text-sm font-medium text-white transition-colors"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
+            Home
           </a>
           <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#companions"
+            className="rounded-full px-4 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
           >
-            Documentation
+            Companions
           </a>
-        </div>
+          <a
+            href="#recent-sessions"
+            className="rounded-full px-4 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+          >
+            Recent Sessions
+          </a>
+        </nav>
+
+        <span className="rounded-full bg-secondary px-3.5 py-1.5 text-xs font-semibold text-secondary-foreground">
+          {recentSessions.length} Available
+        </span>
+      </header>
+
+      {/* Main Content — Full Width */}
+      <main id="top">
+        {/* Soft Aurora Intro Band */}
+        <section className="aurora-panel px-6 py-7 sm:px-8 sm:py-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between animate-in fade-in slide-in-from-bottom-3 duration-500 fill-mode-both">
+          <div>
+            <span className="cta-badge inline-flex items-center">
+              AI Teaching Platform
+            </span>
+            <h1 className="mt-3 text-foreground">Popular Companions</h1>
+            <p className="mt-1 text-sm text-slate-600 max-w-xl">
+              Learn naturally through voice-guided AI companions across your
+              subjects.
+            </p>
+          </div>
+
+          <div className="w-full sm:w-56">
+            <div className="h-2.5 w-full rounded-full bg-white/75 p-0.5 overflow-hidden">
+              <div className="spectrum-bar h-full w-full rounded-full" />
+            </div>
+            <p className="mt-2 text-xs font-medium text-slate-600 sm:text-right">
+              {recentSessions.length} ready-to-preview sessions
+            </p>
+          </div>
+        </section>
+
+        {/* Companions Grid */}
+        <section id="companions" className="companions-grid">
+          {recentSessions.map((session, index) => (
+            <article
+              key={session.id}
+              className="companion-card animate-in fade-in slide-in-from-bottom-3 duration-500 fill-mode-both"
+              style={{ animationDelay: `${index * 60}ms` }}
+            >
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2.5">
+                  <div
+                    className="flex size-10 items-center justify-center rounded-2xl shrink-0"
+                    style={{ backgroundColor: getSubjectColor(session.subject) }}
+                  >
+                    <img
+                      src={`/icons/${session.subject}.svg`}
+                      alt={session.subject}
+                      className="size-5 object-contain opacity-90"
+                    />
+                  </div>
+                  <span className="subject-badge">{session.subject}</span>
+                </div>
+
+                <span className="companion-bookmark" aria-label="Bookmark">
+                  <img
+                    src="/icons/bookmark.svg"
+                    alt=""
+                    className="size-3.5"
+                  />
+                </span>
+              </div>
+
+              <div>
+                <h2 className="text-lg font-bold tracking-tight text-foreground">
+                  {session.name}
+                </h2>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  {session.topic}
+                </p>
+              </div>
+
+              <div className="flex flex-col gap-2.5 pt-1">
+                <div className="h-1.5 w-full rounded-full bg-muted overflow-hidden">
+                  <div
+                    className={
+                      index % 2 === 0
+                        ? "spectrum-bar h-full rounded-full"
+                        : "spectrum-bar-cool h-full rounded-full"
+                    }
+                    style={{ width: `${Math.round((session.duration / 45) * 100)}%` }}
+                  />
+                </div>
+
+                <div className="flex items-center justify-between gap-3">
+                  <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-foreground tabular-nums">
+                    <img src="/icons/clock.svg" alt="" className="size-3.5 opacity-70" />
+                    {session.duration} mins
+                  </span>
+                  <span className="btn-primary !px-4 !py-1.5 !text-xs">
+                    Launch Lesson
+                  </span>
+                </div>
+              </div>
+            </article>
+          ))}
+        </section>
+
+        {/* Bottom Home Section: Recent Sessions Table + CTA Card */}
+        <section id="recent-sessions" className="home-section">
+          <div className="companion-list animate-in fade-in slide-in-from-bottom-4 duration-700 fill-mode-both">
+            <div className="mb-4">
+              <h2 className="text-xl font-bold tracking-tight text-foreground">
+                Recent Sessions
+              </h2>
+              <p className="mt-0.5 text-sm text-muted-foreground">
+                Your available companion sessions at a glance.
+              </p>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[520px] border-collapse text-left">
+                <thead>
+                  <tr className="border-b border-border/80 text-xs font-medium text-muted-foreground">
+                    <th className="pb-3 pr-4 font-medium">Lessons</th>
+                    <th className="pb-3 px-4 font-medium">Subject</th>
+                    <th className="pb-3 pl-4 text-right font-medium">Duration</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border/50">
+                  {recentSessions.map((session) => (
+                    <tr
+                      key={session.id}
+                      className="transition-colors hover:bg-muted/60"
+                    >
+                      <td className="py-3.5 pr-4">
+                        <div className="flex items-center gap-3">
+                          <div
+                            className="flex size-11 shrink-0 items-center justify-center rounded-2xl"
+                            style={{ backgroundColor: session.color }}
+                          >
+                            <img
+                              src={`/icons/${session.subject}.svg`}
+                              alt={session.subject}
+                              className="size-5 object-contain opacity-90"
+                            />
+                          </div>
+                          <div>
+                            <p className="text-sm font-semibold text-foreground">
+                              {session.name}
+                            </p>
+                            <p className="text-xs text-muted-foreground">
+                              {session.topic}
+                            </p>
+                          </div>
+                        </div>
+                      </td>
+                      <td className="py-3.5 px-4">
+                        <span className="subject-badge">{session.subject}</span>
+                      </td>
+                      <td className="py-3.5 pl-4 text-right text-sm font-semibold tabular-nums text-foreground">
+                        {session.duration} mins
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <aside className="cta-section animate-in fade-in slide-in-from-bottom-4 duration-700 delay-100 fill-mode-both">
+            <span className="cta-badge">Start learning your way.</span>
+            <h2 className="text-2xl font-bold tracking-tight text-foreground">
+              Build and Personalize Learning Companion
+            </h2>
+            <p className="text-sm text-slate-600">
+              Pick a name, subject, voice &amp; personality — and start learning
+              through voice conversations that feel natural and fun.
+            </p>
+            <div className="w-full rounded-[22px] bg-[#0e0f12] p-4 flex items-center justify-center">
+              <img
+                src="/images/cta.svg"
+                alt="Build a learning companion"
+                className="w-full max-w-[240px] h-auto"
+              />
+            </div>
+            <span className="btn-primary w-full sm:w-auto">
+              <img src="/icons/plus.svg" alt="" className="size-3.5" />
+              Build a New Companion
+            </span>
+          </aside>
+        </section>
       </main>
     </div>
   );
-}
+};
+
+export default Page;
